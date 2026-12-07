@@ -1,29 +1,36 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="PhishGuard — Advanced Phishing Email Detection using Deterministic Finite Automaton (DFA) and Machine Learning Classifier.">
+    <meta name="description"
+        content="PhishGuard — Advanced Phishing Email Detection using Deterministic Finite Automaton (DFA) and Machine Learning Classifier.">
     <title>PhishGuard | Phishing Email Detection Dashboard</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap"
+        rel="stylesheet">
     <link rel="stylesheet" href="/static/style.css">
 </head>
+
 <body>
     <!-- Top Application Header -->
     <header class="app-header">
         <div class="header-container">
             <div class="brand">
                 <div class="brand-shield" aria-hidden="true">
-                    <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                        <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
-                        <path d="M9 12l2 2 4-4"/>
+                    <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2"
+                        stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+                        <path d="M9 12l2 2 4-4" />
                     </svg>
                 </div>
                 <div class="brand-text">
                     <h1 class="brand-title">Phishing Email Detection System</h1>
-                    <span class="brand-subtitle">Combining Deterministic Finite Automata (DFA) and Machine Learning (TF-IDF + Logistic Regression)</span>
+                    <span class="brand-subtitle">Combining Deterministic Finite Automata (DFA) and Machine Learning
+                        (TF-IDF + Logistic Regression)</span>
                 </div>
             </div>
 
@@ -48,8 +55,10 @@
                 <span class="hero-badge">Cybersecurity Research Platform</span>
                 <h2 class="hero-title">Think Before You Click</h2>
                 <p class="hero-description">
-                    Multi-modal email security triage combining formal Deterministic Finite Automata (DFA) state machines and 
-                    a trained TF-IDF + Logistic Regression classification pipeline. Designed with a modular interface for future Small Language Model (SLM) reasoning.
+                    Multi-modal email security triage combining formal Deterministic Finite Automata (DFA) state
+                    machines and
+                    a trained TF-IDF + Logistic Regression classification pipeline. Designed with a modular interface
+                    for future Small Language Model (SLM) reasoning.
                 </p>
             </div>
         </section>
@@ -82,7 +91,8 @@
             <section class="card input-card" aria-labelledby="formSectionHeading">
                 <div class="card-header">
                     <h3 id="formSectionHeading" class="card-title">Inspect Email Artifact</h3>
-                    <span class="card-caption">All text is processed safely server-side without executing embedded links</span>
+                    <span class="card-caption">All text is processed safely server-side without executing embedded
+                        links</span>
                 </div>
 
                 <form id="emailAnalysisForm" class="analysis-form" novalidate>
@@ -91,15 +101,8 @@
                         <label for="emailSender" class="form-label">
                             Sender Email Address <span class="label-optional">(Optional)</span>
                         </label>
-                        <input 
-                            type="text" 
-                            id="emailSender" 
-                            name="sender" 
-                            class="form-control" 
-                            placeholder="e.g. security-update@service-support.xyz"
-                            maxlength="320"
-                            autocomplete="off"
-                        >
+                        <input type="text" id="emailSender" name="sender" class="form-control"
+                            placeholder="e.g. security-update@service-support.xyz" maxlength="320" autocomplete="off">
                     </div>
 
                     <!-- Subject Field -->
@@ -107,15 +110,8 @@
                         <label for="emailSubject" class="form-label">
                             Email Subject <span class="label-optional">(Optional)</span>
                         </label>
-                        <input 
-                            type="text" 
-                            id="emailSubject" 
-                            name="subject" 
-                            class="form-control" 
-                            placeholder="e.g. Urgent: Your account has been suspended"
-                            maxlength="500"
-                            required
-                        >
+                        <input type="text" id="emailSubject" name="subject" class="form-control"
+                            placeholder="e.g. Urgent: Your account has been suspended" maxlength="500" required>
                     </div>
 
                     <!-- Body Field -->
@@ -123,15 +119,9 @@
                         <label for="emailBody" class="form-label">
                             Email Body Content <span class="label-required">*</span>
                         </label>
-                        <textarea 
-                            id="emailBody" 
-                            name="body" 
-                            class="form-control form-textarea" 
-                            rows="9" 
-                            placeholder="Paste the full raw text of the suspicious email here..."
-                            maxlength="50000"
-                            required
-                        ></textarea>
+                        <textarea id="emailBody" name="body" class="form-control form-textarea" rows="9"
+                            placeholder="Paste the full raw text of the suspicious email here..." maxlength="50000"
+                            required></textarea>
                         <div class="form-meta">
                             <span id="charCount" class="char-count">0 / 50,000 characters</span>
                         </div>
@@ -161,14 +151,16 @@
                 <!-- Initial Empty State -->
                 <div id="emptyState" class="state-container">
                     <div class="state-graphic" aria-hidden="true">
-                        <svg viewBox="0 0 24 24" width="48" height="48" fill="none" stroke="currentColor" stroke-width="1.5">
-                            <rect x="2" y="4" width="20" height="16" rx="2"/>
-                            <path d="M22 7l-8.97 5.7a1.94 1.94 0 01-2.06 0L2 7"/>
+                        <svg viewBox="0 0 24 24" width="48" height="48" fill="none" stroke="currentColor"
+                            stroke-width="1.5">
+                            <rect x="2" y="4" width="20" height="16" rx="2" />
+                            <path d="M22 7l-8.97 5.7a1.94 1.94 0 01-2.06 0L2 7" />
                         </svg>
                     </div>
                     <h4 class="state-title">Awaiting Email Submission</h4>
                     <p class="state-text">
-                        Input subject and body parameters on the left or select a preset to generate a deterministic DFA and machine learning risk assessment.
+                        Input subject and body parameters on the left or select a preset to generate a deterministic DFA
+                        and machine learning risk assessment.
                     </p>
                 </div>
 
@@ -254,7 +246,8 @@
                                 <span class="metric-badge badge-slm" id="slmBadge">Modular Interface</span>
                             </div>
                             <p class="slm-status-text" id="slmStatusText">
-                                Interface ready for fine-tuned reasoning model (e.g. Llama-3.2-1B). Analyzes intent and coercion without executing content.
+                                Interface ready for fine-tuned reasoning model (e.g. Llama-3.2-1B). Analyzes intent and
+                                coercion without executing content.
                             </p>
                         </div>
                     </div>
@@ -290,7 +283,9 @@
                     <div class="disclaimer-box">
                         <span class="disclaimer-icon">ℹ</span>
                         <p id="disclaimerText" class="disclaimer-content">
-                            Disclaimer: PhishGuard analysis results are heuristic and statistical estimates intended for educational and triage assistance. Automated classifications are not guaranteed to be 100% correct; always verify sensitive requests through out-of-band channels.
+                            Disclaimer: PhishGuard analysis results are heuristic and statistical estimates intended for
+                            educational and triage assistance. Automated classifications are not guaranteed to be 100%
+                            correct; always verify sensitive requests through out-of-band channels.
                         </p>
                     </div>
                 </div>
@@ -301,10 +296,12 @@
     <!-- Footer -->
     <footer class="app-footer">
         <div class="footer-container">
-            <p>PhishGuard &copy; Phishing Email Detection System &mdash; Built with Deterministic Finite Automata, Scikit-learn, and Flask.</p>
+            <p>PhishGuard &copy; Phishing Email Detection System &mdash; Built with Deterministic Finite Automata,
+                Scikit-learn, and Flask.</p>
         </div>
     </footer>
 
     <script src="/static/script.js"></script>
 </body>
+
 </html>
