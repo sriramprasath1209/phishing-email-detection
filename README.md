@@ -163,7 +163,8 @@ phishing-email-detection/
 │   ├── README.md               # Dataset schema and external corpora guide
 │   └── sample_dataset.csv      # Starter labeled CSV dataset for baseline training/testing
 ├── docs/
-│   └── architecture.md         # Mathematical DFA specification and design documentation
+│   ├── architecture.md         # Mathematical DFA specification and design documentation
+│   └── screenshots/            # Dashboard screenshots rendered in README.md
 ├── models/
 │   ├── .gitkeep                # Preserves models/ directory in version control
 │   └── phishing_model.joblib   # Trained scikit-learn Pipeline artifact (gitignored)
@@ -440,8 +441,6 @@ To prevent data leakage during training, `train_model.py` strips whitespace, dro
 ---
 
 ## Screenshots
-
-> Save the dashboard screenshots to `docs/screenshots/` to render them directly on GitHub.
 
 ### 1. Dashboard Ready State
 ![PhishGuard Dashboard Ready State](docs/screenshots/dashboard-idle.png)
